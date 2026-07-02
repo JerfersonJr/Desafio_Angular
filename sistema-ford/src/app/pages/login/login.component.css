@@ -1,0 +1,39 @@
+.custom-ranger-img {
+  width: 95%; 
+  max-height: 75vh;
+  margin: 0 auto;
+  display: block;
+}
+
+.custom-green-title {
+  color: #002C5B;
+  font-size: 2rem; 
+  font-weight: 500;
+}
+
+.custom-input-group {
+  border-color: #dee2e6 !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  transition: all 0.2s ease-in-out;
+}
+
+.custom-input-group:focus-within {
+  border-color: #105232 !important;
+  box-shadow: 0 2px 8px rgba(16, 82, 50, 0.15);
+}
+
+.custom-btn-gray {
+  background-color: #495057;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+  cursor: pointer;
+  padding: 10px;
+}
+
+.custom-btn-gray:hover {
+  background-color: #343a40;
+}
+
+.form-control:focus {
+  box-shadow: none;
+}

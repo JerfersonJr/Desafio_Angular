@@ -1,0 +1,42 @@
+.custom-sidebar { 
+  background-color: #002C5B; 
+  width: 260px; 
+  transition: all 0.3s ease-in-out; 
+  white-space: nowrap; 
+  overflow: hidden;
+}
+
+.custom-sidebar.escondido { 
+  width: 0px; 
+  padding: 0px !important;
+  opacity: 0;
+}
+
+.brand-zone { 
+  min-height: 65px; 
+}
+
+.ford-logo-sidebar {
+  height: 35px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.3));
+}
+
+.nav-link { 
+  font-size: 1.05rem; 
+  opacity: 0.85; 
+  transition: all 0.2s ease; 
+}
+
+.nav-link:hover { 
+  background-color: rgba(255, 255, 255, 0.1); 
+  opacity: 1; 
+}
+
+.nav-link.active { 
+  background-color: #004B87 !important; 
+  font-weight: 600; 
+  opacity: 1; 
+  box-shadow: inset 4px 0 0 #fff; 
+}

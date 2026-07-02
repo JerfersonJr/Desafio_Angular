@@ -1,0 +1,112 @@
+<div class="d-flex vh-100 overflow-hidden bg-white">
+  
+  <app-sidebar [aberto]="menuAberto"></app-sidebar>
+
+  <div class="d-flex flex-column flex-grow-1 h-100 overflow-auto">
+    
+    <app-header (aoAlternarMenu)="alternarMenu()" (aoDeslogar)="efetuarLogout()"></app-header>
+
+    <main class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+      
+      <div class="text-center mb-4">
+        <h2 class="ford-dashboard-title fw-bold">Dashboard FORD</h2>
+      </div>
+
+      <div class="row g-3 mb-4 justify-content-center">
+        
+        <div class="col-md-3">
+          <div class="card card-ford-proto p-3 h-100">
+            <label class="text-muted small fw-medium mb-2">Veículo</label>
+            <select class="form-select select-ford" [(ngModel)]="veiculoSelecionado" (change)="atualizarCarroNaTela()">
+              <option [ngValue]="null" disabled selected>Selecione um veículo...</option>
+              <option *ngFor="let carro of veiculos" [ngValue]="carro">
+                {{ carro.vehicle }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card card-ford-proto p-3 h-100">
+            <label class="text-muted small fw-medium mb-1">Total de Vendas</label>
+            <h3 class="fw-bold text-primary m-0">
+              {{ veiculoSelecionado ? veiculoSelecionado.volumetotal : '-' }}
+            </h3>
+            <span class="text-muted x-small">Unid.</span>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card card-ford-proto p-3 h-100">
+            <label class="text-muted small fw-medium mb-1">Conectados</label>
+            <h3 class="fw-bold text-primary m-0">
+              {{ veiculoSelecionado ? veiculoSelecionado.connected : '-' }}
+            </h3>
+            <span class="text-muted x-small">Unid.</span>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card card-ford-proto p-3 h-100">
+            <label class="text-muted small fw-medium mb-1">Update Software</label>
+            <h3 class="fw-bold text-primary m-0">
+              {{ veiculoSelecionado ? veiculoSelecionado.softwareUpdates : '-' }}
+            </h3>
+            <span class="text-muted x-small">Unid.</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center my-3 flex-grow-1 d-flex align-items-center justify-content-center" style="min-height: 250px;">
+        <img *ngIf="veiculoSelecionado" 
+             [src]="veiculoSelecionado.img" 
+             [alt]="veiculoSelecionado.vehicle" 
+             class="img-fluid vehicle-proto-img">
+      </div>
+
+      <div class="mt-auto">
+  <div class="table-responsive shadow-sm border rounded-top">
+    <table class="table table-bordered align-middle text-center m-0 table-ford-dark">
+      <thead>
+        <tr>
+          <th style="width: 25%;">Código - Vin</th>
+          <th>Odômetro</th>
+          <th>Nível de Combustível</th>
+          <th>Status</th>
+          <th>Lat.</th>
+          <th>Long.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bg-white p-2 text-start">
+            <div class="input-group input-group-sm">
+              <input type="text" 
+                     class="form-control font-monospace border-primary fw-medium" 
+                     placeholder="Digite o VIN e aperte Enter..." 
+                     [(ngModel)]="vinDigitadoManual"
+                     (change)="buscarPorVin()"> </div>
+          </td>
+
+          <td>{{ veiculoSelecionado && dadosTabela ? dadosTabela.odometro + ' Km' : '-' }}</td>
+          <td>{{ veiculoSelecionado && dadosTabela ? dadosTabela.nivelCombustivel + ' %' : '-' }}</td>
+          <td>
+            <span *ngIf="veiculoSelecionado && dadosTabela" class="fw-bold" 
+                  [ngClass]="dadosTabela.status === 'on' ? 'text-success' : 'text-danger'">
+              {{ dadosTabela.status }}
+            </span>
+            <span *ngIf="!veiculoSelecionado || !dadosTabela">-</span>
+          </td>
+          <td>{{ veiculoSelecionado && dadosTabela ? dadosTabela.lat : '-' }}</td>
+          <td>{{ veiculoSelecionado && dadosTabela ? dadosTabela.long : '-' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+    </main>
+
+  </div>
+</div>

@@ -1,0 +1,45 @@
+.ford-dashboard-title {
+  color: #004B87;
+  font-size: 2rem;
+}
+
+.card-ford-proto {
+  background-color: #f8f9fa;
+  border: 1.5px solid #dcdcdc !important;
+  border-radius: 4px;
+}
+
+.x-small {
+  font-size: 0.75rem;
+}
+
+.select-ford {
+  border-color: #ced4da;
+  font-size: 0.95rem;
+}
+
+.vehicle-proto-img {
+  max-height: 250px;
+  object-fit: contain;
+}
+
+.table-ford-dark {
+  border-color: #002C5B;
+}
+
+.table-ford-dark thead th {
+  background-color: #004B87 !important;
+  color: #ffffff !important;
+  font-weight: 500;
+  padding: 12px;
+  font-size: 0.95rem;
+  border: 1px solid #002C5B;
+}
+
+.table-ford-dark tbody td {
+  background-color: #f8f9fa;
+  color: #212529;
+  padding: 12px;
+  font-weight: 500;
+  border: 1px solid #dee2e6;
+}

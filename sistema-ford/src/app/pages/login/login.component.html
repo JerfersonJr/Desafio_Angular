@@ -1,0 +1,64 @@
+<div class="container-fluid vh-100 bg-white p-0">
+  <div class="row h-100 align-items-center m-0">
+    
+    <div class="col-md-6 d-none d-md-flex align-items-center justify-content-center p-0">
+      <img src="http://localhost:3001/img/ranger.png" alt="Ford Ranger" class="img-fluid custom-ranger-img">
+    </div>
+
+    <div class="col-md-6 d-flex flex-column align-items-center justify-content-center p-0">
+      
+      <div class="w-100 text-center px-4 px-lg-5" style="max-width: 450px;">
+        <div class="mb-5">
+          <img src="http://localhost:3001/img/ford.png" alt="Logo Ford" style="max-width: 180px;">
+        </div>
+
+        <h3 class="fw-normal text-start mb-4 custom-green-title">Boas-vindas</h3>
+
+        <form (ngSubmit)="efetuarLogin()">
+          
+          <div class="input-group mb-3 border rounded-3 p-1 custom-input-group">
+            <span class="input-group-text bg-white border-0 text-muted px-3">👤</span>
+            <input 
+              type="text" 
+              name="usuario"
+              [(ngModel)]="usuario" 
+              class="form-control border-0 bg-white py-2 fs-5" 
+              placeholder="insira seu usuário"
+              required>
+          </div>
+
+          <div class="input-group mb-3 border rounded-3 p-1 custom-input-group">
+            <span class="input-group-text bg-white border-0 text-muted px-3">🔒</span>
+            <input 
+              type="password" 
+              name="senha"
+              [(ngModel)]="senha" 
+              class="form-control border-0 bg-white py-2 fs-5" 
+              placeholder="insira sua senha"
+              required>
+          </div>
+
+          <div class="d-flex align-items-center mb-4 text-muted justify-content-start">
+            <div class="form-check p-0 m-0 d-flex align-items-center">
+              <input type="checkbox" id="checkAuto" class="form-check-input ms-0 me-2" style="cursor: pointer; width: 18px; height: 18px;">
+              <label for="checkAuto" class="form-check-label" style="cursor: pointer; font-size: 1rem;">
+                Logar automaticamente
+              </label>
+            </div>
+          </div>
+
+          <div *ngIf="mensagemErro" class="alert alert-danger py-2 small border-0 text-start rounded-3 mb-3">
+            ⚠️ {{ mensagemErro }}
+          </div>
+
+          <button type="submit" class="btn w-100 py-2.5 fw-semibold text-white rounded-3 border-0 custom-btn-gray fs-5">
+            Entrar
+          </button>
+
+        </form>
+      </div>
+
+    </div>
+
+  </div>
+</div>

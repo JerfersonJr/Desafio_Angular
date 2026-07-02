@@ -1,0 +1,19 @@
+<div class="d-flex vh-100 overflow-hidden bg-light">
+  
+  <app-sidebar [aberto]="menuAberto"></app-sidebar>
+
+  <div class="d-flex flex-column flex-grow-1 h-100 position-relative">
+    
+    <app-header (aoAlternarMenu)="alternarMenu()" (aoDeslogar)="efetuarLogout()"></app-header>
+
+    <main class="flex-grow-1 d-flex align-items-center justify-content-center p-4 custom-main-bg">
+      
+      <div class="card p-5 text-center shadow border-0 custom-welcome-card animate__animated animate__fadeIn">
+        <h1 class="fw-normal custom-welcome-title mb-2">Seja bem-vindo(a)!</h1>
+        <p class="text-muted fs-5 m-0">Utilize o menu lateral para navegar pelo sistema.</p>
+      </div>
+
+    </main>
+
+  </div>
+</div>
